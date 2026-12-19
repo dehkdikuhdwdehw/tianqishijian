@@ -1,8 +1,8 @@
 # 朝暮天气 · Weather Diary
 
-一个可以直接部署到 **GitHub Pages** 的纯静态天气网页：默认展示 **安徽合肥** 的实时天气，也可以手动搜索、点选热门城市或使用浏览器定位切换地区。页面所有天气数据来自 Open-Meteo，不需要 API Key，也不需要后端。
+一个已部署到 **GitHub Pages** 的纯静态天气网页：默认展示 **安徽合肥** 的实时天气，也可以手动搜索、点选热门城市或使用浏览器定位切换地区。页面所有天气数据来自 Open-Meteo，不需要 API Key，也不需要后端。
 
-> 在线地址（启用 GitHub Pages 后）：<https://dehkdikuhdwdehw.github.io/tianqishijian/>
+> 在线地址：<https://dehkdikuhdwdehw.github.io/tianqishijian/>
 
 ![朝暮天气桌面端预览](screenshots/preview-desktop.webp)
 
@@ -52,9 +52,13 @@ python -m http.server 8080
 | --- |
 | <img src="screenshots/preview-mobile.webp" width="300" alt="朝暮天气手机端首屏"> |
 
-## 部署到 GitHub Pages
+## GitHub Pages 部署
 
 仓库：<https://github.com/dehkdikuhdwdehw/tianqishijian>
+
+项目已发布，当前 Pages 配置为 **Deploy from a branch → main → / (root)**。更新 `main` 分支后会自动重新构建并发布。
+
+如需从 fork 或其他副本重新部署：
 
 1. 把本目录中的文件提交到仓库 `main` 分支的根目录（`index.html` 必须在根目录）。
 2. 打开仓库 **Settings → Pages**。
