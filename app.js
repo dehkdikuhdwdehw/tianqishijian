@@ -14,6 +14,8 @@
   const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
   const AIR_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality';
   const REVERSE_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
+  const QUOTE_URL = './data/quotes.json';
+  const QUOTE_CACHE_KEY = 'zhaomu.quote-pool.v1';
 
   const DEFAULT_CITY = {
     id: 'default-hefei',
@@ -47,50 +49,6 @@
     { id: 'quick-tianjin', name: '天津', admin1: '天津市', country: '中国', country_code: 'CN', latitude: 39.3434, longitude: 117.3616, timezone: 'Asia/Shanghai' },
     { id: 'quick-kunming', name: '昆明', admin1: '云南省', country: '中国', country_code: 'CN', latitude: 25.0389, longitude: 102.7183, timezone: 'Asia/Shanghai' },
     { id: 'quick-tokyo', name: '东京', admin1: '东京都', country: '日本', country_code: 'JP', latitude: 35.6762, longitude: 139.6503, timezone: 'Asia/Tokyo' }
-  ];
-
-  /* 每日一言：全部选自公版典籍或公版文学作品。按日期轮换，每天零点自动更新。 */
-  const QUOTES = [
-    { text: '行到水穷处，坐看云起时。', author: '王维《终南别业》' },
-    { text: '且将新火试新茶，诗酒趁年华。', author: '苏轼《望江南》' },
-    { text: '人生如逆旅，我亦是行人。', author: '苏轼《临江仙》' },
-    { text: '山重水复疑无路，柳暗花明又一村。', author: '陆游《游山西村》' },
-    { text: '长风破浪会有时，直挂云帆济沧海。', author: '李白《行路难》' },
-    { text: '莫听穿林打叶声，何妨吟啸且徐行。', author: '苏轼《定风波》' },
-    { text: '万物静观皆自得，四时佳兴与人同。', author: '程颢《秋日偶成》' },
-    { text: '云无心以出岫，鸟倦飞而知还。', author: '陶渊明《归去来兮辞》' },
-    { text: '落霞与孤鹜齐飞，秋水共长天一色。', author: '王勃《滕王阁序》' },
-    { text: '春有百花秋有月，夏有凉风冬有雪。', author: '无门慧开《颂古》' },
-    { text: '若无闲事挂心头，便是人间好时节。', author: '无门慧开《颂古》' },
-    { text: '采菊东篱下，悠然见南山。', author: '陶渊明《饮酒》' },
-    { text: '江流天地外，山色有无中。', author: '王维《汉江临泛》' },
-    { text: '天平山上白云泉，云自无心水自闲。', author: '白居易《白云泉》' },
-    { text: '合抱之木，生于毫末；九层之台，起于累土。', author: '老子《道德经》' },
-    { text: '天行健，君子以自强不息。', author: '《周易》' },
-    { text: '博观而约取，厚积而薄发。', author: '苏轼《稼说送张琥》' },
-    { text: '纸上得来终觉浅，绝知此事要躬行。', author: '陆游《冬夜读书示子聿》' },
-    { text: '问渠那得清如许？为有源头活水来。', author: '朱熹《观书有感》' },
-    { text: '等闲识得东风面，万紫千红总是春。', author: '朱熹《春日》' },
-    { text: '梅须逊雪三分白，雪却输梅一段香。', author: '卢梅坡《雪梅》' },
-    { text: '冬天来了，春天还会远吗？', author: '雪莱《西风颂》' },
-    { text: '天空没有留下鸟的痕迹，但我已飞过。', author: '泰戈尔《飞鸟集》' },
-    { text: '日日是好日。', author: '云门文偃' },
-    { text: '春水碧于天，画船听雨眠。', author: '韦庄《菩萨蛮》' },
-    { text: '小楼一夜听春雨，深巷明朝卖杏花。', author: '陆游《临安春雨初霁》' },
-    { text: '水光潋滟晴方好，山色空蒙雨亦奇。', author: '苏轼《饮湖上初晴后雨》' },
-    { text: '荷风送香气，竹露滴清响。', author: '孟浩然《夏日南亭怀辛大》' },
-    { text: '明月松间照，清泉石上流。', author: '王维《山居秋暝》' },
-    { text: '晚来天欲雪，能饮一杯无？', author: '白居易《问刘十九》' },
-    { text: '忽如一夜春风来，千树万树梨花开。', author: '岑参《白雪歌送武判官归京》' },
-    { text: '一年好景君须记，最是橙黄橘绿时。', author: '苏轼《赠刘景文》' },
-    { text: '不畏浮云遮望眼，自缘身在最高层。', author: '王安石《登飞来峰》' },
-    { text: '一水护田将绿绕，两山排闼送青来。', author: '王安石《书湖阴先生壁》' },
-    { text: '人间四月芳菲尽，山寺桃花始盛开。', author: '白居易《大林寺桃花》' },
-    { text: '知足不辱，知止不殆。', author: '老子《道德经》' },
-    { text: '海内存知己，天涯若比邻。', author: '王勃《送杜少府之任蜀州》' },
-    { text: '山川异域，风月同天。', author: '长屋《绣袈裟衣缘》' },
-    { text: '江山代有才人出，各领风骚数百年。', author: '赵翼《论诗》' },
-    { text: '凡是过往，皆为序章。', author: '莎士比亚《暴风雨》' }
   ];
 
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -696,6 +654,7 @@
     data: null, air: null, fetchedAt: 0, nextRefreshAt: 0,
     inFlight: false, requestId: 0, usingCache: false,
     currentDayKey: '', currentMinuteKey: '', themeKey: '',
+    quoteData: null, quotePoolKey: '', quoteText: '', quoteRequestId: 0, quoteAbort: null,
     searchResults: [], searchTimer: 0, searchAbort: null, toastTimer: 0
   };
   let skyFx = null;
@@ -729,12 +688,101 @@
     document.title = `${cityName}天气 · 朝暮天气`;
   }
 
-  function applyQuote(parts) {
-    const dayNumber = Math.floor(Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000);
-    const idx = ((dayNumber % QUOTES.length) + QUOTES.length) % QUOTES.length;
-    const quote = QUOTES[idx];
+  function quotePoolKey(data) {
+    return `${data && data.date ? data.date : ''}|${data && data.generatedAt ? data.generatedAt : ''}`;
+  }
+
+  function isValidQuotePool(data) {
+    if (!data || !Array.isArray(data.quotes) || data.quotes.length === 0) return false;
+    return data.quotes.every((quote) => quote && typeof quote.text === 'string' && quote.text.trim());
+  }
+
+  function readQuoteCache() {
+    try {
+      const raw = storageGet(QUOTE_CACHE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return isValidQuotePool(data) ? data : null;
+    } catch (err) { return null; }
+  }
+
+  function pickRandomQuote(pool, avoidText) {
+    if (!Array.isArray(pool) || !pool.length) return null;
+    let candidates = pool;
+    if (avoidText) {
+      const alternatives = pool.filter((quote) => quote.text !== avoidText);
+      if (alternatives.length) candidates = alternatives;
+    }
+    let index = 0;
+    try {
+      const buffer = new Uint32Array(1);
+      window.crypto.getRandomValues(buffer);
+      index = buffer[0] % candidates.length;
+    } catch (err) {
+      index = Math.floor(Math.random() * candidates.length);
+    }
+    return candidates[index];
+  }
+
+  function showQuote(quote) {
+    if (!quote) return;
+    state.quoteText = quote.text;
     setText('quoteText', quote.text);
-    setText('quoteSource', quote.author);
+    const author = String(quote.author || '').trim();
+    const source = String(quote.source || '').trim();
+    setText('quoteSource', [author, source].filter(Boolean).join('') || '朝暮 · 每日诗笺');
+  }
+
+  function applyQuoteData(data, opts = {}) {
+    if (!isValidQuotePool(data)) return false;
+    const previousKey = state.quotePoolKey;
+    const nextKey = quotePoolKey(data);
+    const changed = previousKey !== nextKey;
+    state.quoteData = data;
+    state.quotePoolKey = nextKey;
+    if (opts.randomize || !state.quoteText || changed) {
+      const quote = pickRandomQuote(data.quotes, state.quoteText);
+      if (quote) showQuote(quote);
+    }
+    return true;
+  }
+
+  async function loadQuoteData(opts = {}) {
+    const requestId = ++state.quoteRequestId;
+    if (state.quoteAbort) { try { state.quoteAbort.abort(); } catch (err) {} }
+    const controller = new AbortController();
+    state.quoteAbort = controller;
+    const timer = window.setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(`${QUOTE_URL}?v=${Date.now()}`, {
+        signal: controller.signal, cache: 'no-store', headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (requestId !== state.quoteRequestId) return;
+      if (!isValidQuotePool(data)) throw new Error('每日一言语料池为空');
+      applyQuoteData(data, { randomize: !!opts.randomize });
+      storageSet(QUOTE_CACHE_KEY, JSON.stringify(data));
+    } catch (err) {
+      if (requestId !== state.quoteRequestId || controller.signal.aborted) return;
+      console.warn('[朝暮天气] 每日一言语料池加载失败：', err);
+      if (state.quoteData) {
+        if (opts.randomize) {
+          const quote = pickRandomQuote(state.quoteData.quotes, state.quoteText);
+          if (quote) showQuote(quote);
+        }
+      } else {
+        const cached = readQuoteCache();
+        if (cached) applyQuoteData(cached, { randomize: !!opts.randomize });
+        else {
+          setText('quoteText', '今日的句子还在路上，请稍后刷新。');
+          setText('quoteSource', '朝暮 · 每日诗笺');
+        }
+      }
+    } finally {
+      window.clearTimeout(timer);
+      if (state.quoteAbort === controller) state.quoteAbort = null;
+    }
   }
 
   function tickClock(force = false) {
@@ -746,10 +794,7 @@
     setText('clockSeconds', `:${pad2(parts.second)}`);
     setText('clockDate', `${parts.month}月${parts.day}日 · ${WEEKDAYS[weekdayIndexFromParts(parts)]}`);
     setText('clockZone', tz.replace(/_/g, ' '));
-    if (dateKey !== state.currentDayKey || force) {
-      state.currentDayKey = dateKey;
-      applyQuote(parts);
-    }
+    if (dateKey !== state.currentDayKey || force) state.currentDayKey = dateKey;
     const lunar = lunarLabel(now, tz);
     const lunarEl = $('lunarDate');
     if (lunarEl) { lunarEl.textContent = lunar; lunarEl.hidden = !lunar; }
@@ -1449,6 +1494,7 @@
   }
 
   function refreshWeather(reason = 'manual') {
+    if (reason === 'manual') void loadQuoteData({ randomize: true });
     if (state.inFlight) {
       if (reason === 'manual') showToast('正在更新中，请稍候');
       return Promise.resolve();
@@ -1665,10 +1711,14 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && state.nextRefreshAt && Date.now() >= state.nextRefreshAt && !state.inFlight) {
         loadWeather(state.city, { reason: 'auto' });
+        loadQuoteData({ randomize: false });
       }
     });
     window.addEventListener('online', () => {
-      if (!state.data || state.usingCache) refreshWeather('auto');
+      if (!state.data || state.usingCache) {
+        refreshWeather('auto');
+        loadQuoteData({ randomize: false });
+      }
     });
   }
 
@@ -1680,6 +1730,7 @@
     tickClock(true);
     updateCountdown();
     resetWeatherView();
+    void loadQuoteData({ randomize: true });
     const saved = loadSavedCity();
     switchCity(saved || DEFAULT_CITY, { reason: 'initial' });
     window.setInterval(() => {
@@ -1687,12 +1738,14 @@
       updateCountdown();
       if (!state.inFlight && state.nextRefreshAt && Date.now() >= state.nextRefreshAt) {
         loadWeather(state.city, { reason: 'auto' });
+        loadQuoteData({ randomize: false });
       }
     }, 1000);
     // 供调试与自动化测试使用的小接口
     window.zhaomuWeather = {
       getState: () => state,
       refresh: () => refreshWeather('manual'),
+      refreshQuote: () => loadQuoteData({ randomize: true }),
       selectCity: (city, reason) => switchCity(city, { reason: reason || 'city' })
     };
   }

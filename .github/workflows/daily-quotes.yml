@@ -1,0 +1,44 @@
+name: 每日一言爬虫
+
+on:
+  schedule:
+    # 每天北京时间 00:05 运行（GitHub Actions 使用 UTC）
+    - cron: '5 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-quotes-crawler
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Crawl and randomly build today's quote pool
+        run: node scripts/crawl-quotes.mjs
+
+      - name: Commit refreshed quote pool
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/quotes.json
+          if git diff --cached --quiet; then
+            echo "Quote pool unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: refresh daily quote pool"
+          git push origin HEAD:main
