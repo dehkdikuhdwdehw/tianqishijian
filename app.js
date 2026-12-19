@@ -53,6 +53,7 @@
 
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const LUNAR_DAYS = ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十', '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+  const LUNAR_MONTH_NAMES = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '腊月'];
 
   /* WMO 天气代码：kind 决定背景主题与特效，icon 决定天气图标。 */
   const WEATHER = {
@@ -155,7 +156,16 @@
     const m = String(key).match(/^\d{4}-(\d{2})-(\d{2})/);
     return m ? `${Number(m[1])}/${Number(m[2])}` : '--';
   }
-  function lunarLabel(date, timeZone) {
+  function lunarLabel(dateKey, date, timeZone) {
+    const holidayApi = window.ZhaomuHolidays;
+    if (holidayApi && typeof holidayApi.getLunarInfo === 'function') {
+      const info = holidayApi.getLunarInfo(dateKey);
+      if (info) {
+        const month = `${info.leap ? '闰' : ''}${LUNAR_MONTH_NAMES[info.month] || `${info.month}月`}`;
+        const day = LUNAR_DAYS[info.day - 1] || `${info.day}日`;
+        return `农历 ${month}${day}`;
+      }
+    }
     try {
       const parts = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { timeZone, month: 'long', day: 'numeric' }).formatToParts(date);
       const month = parts.find((p) => p.type === 'month')?.value || '';
@@ -802,6 +812,30 @@
     }
   }
 
+  function renderHoliday(dateKey) {
+    const bar = $('holidayBar');
+    if (!bar) return;
+    const api = window.ZhaomuHolidays;
+    if (!api || typeof api.getHolidayInfo !== 'function') {
+      bar.dataset.kind = 'none';
+      setText('holidayLabel', '今日');
+      setText('holidayName', '节日日历暂不可用');
+      setText('holidayNext', '');
+      return;
+    }
+    const info = api.getHolidayInfo(dateKey);
+    if (info.today.length) {
+      bar.dataset.kind = info.todayKind;
+      setText('holidayLabel', info.todayKind === 'solar-term' ? '今日节气' : '今日节日');
+      setText('holidayName', info.todayNames.join(' · '));
+    } else {
+      bar.dataset.kind = 'none';
+      setText('holidayLabel', '今日');
+      setText('holidayName', '无节日');
+    }
+    setText('holidayNext', info.next ? `下一个：${info.next.label} · ${info.next.daysUntil} 天后` : '');
+  }
+
   function tickClock(force = false) {
     const now = new Date();
     const tz = getTimezone();
@@ -810,8 +844,11 @@
     setText('clockTime', `${pad2(parts.hour)}:${pad2(parts.minute)}`);
     setText('clockSeconds', `:${pad2(parts.second)}`);
     setText('clockDate', `${parts.month}月${parts.day}日 · ${WEEKDAYS[weekdayIndexFromParts(parts)]}`);
-    if (dateKey !== state.currentDayKey || force) state.currentDayKey = dateKey;
-    const lunar = lunarLabel(now, tz);
+    if (dateKey !== state.currentDayKey || force) {
+      state.currentDayKey = dateKey;
+      renderHoliday(dateKey);
+    }
+    const lunar = lunarLabel(dateKey, now, tz);
     const lunarEl = $('lunarDate');
     if (lunarEl) { lunarEl.textContent = lunar; lunarEl.hidden = !lunar; }
     const minuteKey = `${dateKey}T${pad2(parts.hour)}:${pad2(parts.minute)}`;
@@ -1763,6 +1800,7 @@
       getState: () => state,
       refresh: () => refreshWeather('manual'),
       refreshQuote: () => loadQuoteData({ randomize: true }),
+      holidayFor: (dateKey) => window.ZhaomuHolidays ? window.ZhaomuHolidays.getHolidayInfo(dateKey) : null,
       selectCity: (city, reason) => switchCity(city, { reason: reason || 'city' })
     };
   }

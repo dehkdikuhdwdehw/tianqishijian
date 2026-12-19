@@ -398,6 +398,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 #clockPeriod { color: var(--faint); font-size: 10.5px; letter-spacing: 0.14em; }
 .clock-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; color: var(--muted); font-size: 13px; letter-spacing: 0.03em; }
 .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
+.holiday-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+  padding: 8px 11px 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(100deg, rgba(var(--accent-rgb), 0.09), rgba(255, 255, 255, 0.028) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.holiday-bar[data-kind="festival"] { border-color: rgba(var(--accent-rgb), 0.32); background: linear-gradient(100deg, rgba(var(--accent-rgb), 0.17), rgba(255, 255, 255, 0.035) 68%); }
+.holiday-bar[data-kind="solar-term"] { border-color: rgba(var(--accent-2-rgb), 0.26); background: linear-gradient(100deg, rgba(var(--accent-2-rgb), 0.12), rgba(255, 255, 255, 0.03) 68%); }
+.holiday-bar__icon { display: inline-grid; place-items: center; flex: none; width: 27px; height: 27px; border-radius: 9px; background: rgba(var(--accent-rgb), 0.13); color: var(--accent); }
+.holiday-bar[data-kind="solar-term"] .holiday-bar__icon { background: rgba(var(--accent-2-rgb), 0.13); color: var(--accent-2); }
+.holiday-bar[data-kind="none"] .holiday-bar__icon { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
+.holiday-bar__today { display: flex; align-items: baseline; flex: none; gap: 6px; min-width: 0; max-width: 100%; white-space: nowrap; }
+.holiday-bar__today small { color: var(--faint); font-size: 10px; line-height: 1.4; letter-spacing: 0.08em; }
+.holiday-bar__today strong { overflow: hidden; color: var(--ink); font-family: var(--font-serif); font-size: 0.98rem; font-weight: 600; line-height: 1.45; letter-spacing: 0.04em; text-overflow: ellipsis; }
+.holiday-bar__next { min-width: 0; margin-left: auto; overflow: hidden; color: var(--muted); font-size: 10.5px; line-height: 1.5; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
 .quote {
   position: relative;
   display: flex;
@@ -825,6 +848,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   #clockSeconds { font-size: 1.55rem; }
   #clockPeriod { font-size: 9.5px; }
   .clock-meta { margin-top: 13px; font-size: 11.5px; gap: 6px; }
+  .holiday-bar { flex-wrap: wrap; gap: 4px 8px; margin-top: 11px; padding: 7px 9px; }
+  .holiday-bar__today { flex: 1 1 auto; }
+  .holiday-bar__today strong { font-size: 0.93rem; }
+  .holiday-bar__next { flex: 1 0 100%; margin-left: 0; padding-left: 35px; overflow: visible; font-size: 10px; text-align: left; text-overflow: clip; white-space: normal; }
   .hairline { margin: 17px 0 13px; }
   .quote { min-height: 0; padding: 12px 14px 13px; border-radius: 17px; }
   .quote blockquote { font-size: 1.16rem; line-height: 1.65; margin-bottom: 7px; }

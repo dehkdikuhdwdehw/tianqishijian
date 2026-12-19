@@ -11,6 +11,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./data/holiday-table.js" defer></script>
+  <script src="./holidays.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body data-weather="partly" data-time="day" data-state="loading">
@@ -19,6 +21,7 @@
   <!-- 常用界面图标 -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.2 8.2A7.5 7.5 0 0 0 5.4 7M5.8 15.8A7.5 7.5 0 0 0 18.6 17"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
@@ -121,6 +124,11 @@
             <span id="clockDate">正在读取日期…</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <span id="clockZone">北京时间 · UTC+8</span>
+          </div>
+          <div class="holiday-bar" id="holidayBar" data-kind="none" aria-live="polite" aria-atomic="true">
+            <span class="holiday-bar__icon" aria-hidden="true"><svg class="icon icon--small"><use href="#i-calendar"/></svg></span>
+            <span class="holiday-bar__today"><small id="holidayLabel">今日</small><strong id="holidayName">正在确认节日…</strong></span>
+            <span class="holiday-bar__next" id="holidayNext">下一个节日 · --</span>
           </div>
 
           <div class="hairline"></div>
