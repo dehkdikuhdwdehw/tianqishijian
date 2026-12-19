@@ -661,6 +661,23 @@
 
   function getTimezone() { return state.city.timezone || (state.data && state.data.timezone) || 'Asia/Shanghai'; }
 
+  function friendlyTimeZoneLabel(timeZone) {
+    const tz = timeZone || 'Asia/Shanghai';
+    if (tz === 'Asia/Shanghai') return '北京时间 · UTC+8';
+    try {
+      const now = new Date();
+      const namePart = new Intl.DateTimeFormat('zh-CN', { timeZone: tz, timeZoneName: 'long' })
+        .formatToParts(now).find((part) => part.type === 'timeZoneName');
+      const offsetPart = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
+        .formatToParts(now).find((part) => part.type === 'timeZoneName');
+      const localizedName = namePart && namePart.value ? namePart.value : tz.replace(/_/g, ' ');
+      const offsetText = offsetPart && offsetPart.value ? offsetPart.value.replace(/^GMT/, 'UTC') : '';
+      return offsetText ? `${localizedName} · ${offsetText}` : localizedName;
+    } catch (err) {
+      return tz.replace(/_/g, ' ');
+    }
+  }
+
   function isDayAt(d) {
     if (!d) return true;
     const now = zonedParts(new Date(), getTimezone());
@@ -793,7 +810,6 @@
     setText('clockTime', `${pad2(parts.hour)}:${pad2(parts.minute)}`);
     setText('clockSeconds', `:${pad2(parts.second)}`);
     setText('clockDate', `${parts.month}月${parts.day}日 · ${WEEKDAYS[weekdayIndexFromParts(parts)]}`);
-    setText('clockZone', tz.replace(/_/g, ' '));
     if (dateKey !== state.currentDayKey || force) state.currentDayKey = dateKey;
     const lunar = lunarLabel(now, tz);
     const lunarEl = $('lunarDate');
@@ -801,6 +817,7 @@
     const minuteKey = `${dateKey}T${pad2(parts.hour)}:${pad2(parts.minute)}`;
     if (minuteKey !== state.currentMinuteKey || force) {
       state.currentMinuteKey = minuteKey;
+      setText('clockZone', friendlyTimeZoneLabel(tz));
       if (state.data) { updateSunPosition(); updateTheme(); }
     }
   }
