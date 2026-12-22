@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "timezone": "Asia/Shanghai",
-  "generatedAt": "2026-12-21T22:57:10.685Z",
+  "generatedAt": "2026-12-22T21:24:07.865Z",
   "generator": "scripts/crawl-quotes.mjs",
   "mode": "daily-random-pool",
   "poolSize": 24,
@@ -24,208 +24,202 @@
     }
   ],
   "fetchedFiles": [
-    "poet.tang.53000.json",
-    "poet.song.72000.json",
-    "poet.song.95000.json",
-    "poet.song.225000.json",
-    "poet.song.10000.json",
-    "poet.song.109000.json",
-    "poet.song.160000.json",
-    "ci.song.21000.json",
-    "ci.song.0.json"
+    "poet.tang.3000.json",
+    "poet.song.103000.json",
+    "ci.song.15000.json"
   ],
   "quotes": [
     {
-      "text": "笔端金石鸣，音节如九歌。",
-      "author": "王炎",
-      "source": "《和李提干携诗相访》",
+      "text": "山影泛出琼壶，碧树人世。",
+      "author": "吴文英",
+      "source": "《瑞龙吟》",
       "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
     },
     {
-      "text": "三更风怒山欲吼，催唤金乌回晓晴。",
-      "author": "王炎",
-      "source": "《夜宿闵滩下》",
+      "text": "鬬草人归寻坠翼，绮窗归去补花钿。",
+      "author": "曹组",
+      "source": "《翡翠》",
       "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
     },
     {
-      "text": "山林成独往，风月许谁分。",
-      "author": "王炎",
-      "source": "《和黄先卿即事五首 其五》",
+      "text": "辛苦诗书怜此日，奋飞功业定何年。",
+      "author": "曹组",
+      "source": "《秋夜宿学》",
       "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
     },
     {
-      "text": "竹径通城下，松门隔水西。",
-      "author": "郎士元",
-      "source": "《寄灵一上人初还云门》",
+      "text": "故人赠我绿绮琴，兼致白鹇鸟。",
+      "author": "宋之问",
+      "source": "《放白鹇篇》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "闻说阆山通阆苑，楼高不见君家。",
-      "author": "欧阳修",
-      "source": "《临江仙》",
-      "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
-    },
-    {
-      "text": "松公奋鬣如啸，终日清风飒然。",
-      "author": "王炎",
-      "source": "《游东山 松风》",
-      "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
-    },
-    {
-      "text": "映花避月上行廊，珠裙摺摺轻垂地。",
-      "author": "张先",
-      "source": "《踏莎行》",
-      "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
-    },
-    {
-      "text": "未详孰是，姑存目以俟考。",
-      "author": "韦应物",
-      "source": "《春雪（存目）》",
+      "text": "暮律移寒火，春宫长旧栽。",
+      "author": "李峤",
+      "source": "《槐》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "笔头排闷诗千首，瓮面消愁酒一中。",
-      "author": "王炎",
-      "source": "《次韵韩毅伯病疟》",
+      "text": "蘋洲花屿接江湖，头白成双得自如。",
+      "author": "曹组",
+      "source": "《鸳鸯》",
       "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
     },
     {
-      "text": "风过小池轻浪起，似江皋。",
-      "author": "欧阳修",
-      "source": "《贺圣朝影・添声杨柳枝》",
-      "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
-    },
-    {
-      "text": "松风碎助潮声急，竹露零添涧水流。",
-      "author": "白居易",
-      "source": "《杭州景致》",
+      "text": "感惜芳时换，谁知客思悬。",
+      "author": "张九龄",
+      "source": "《秋怀》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "莫春祓禊好天气，不到水边流一杯。",
-      "author": "王炎",
-      "source": "《上巳》",
+      "text": "有月锄、晓带乌犍去，与烟蓑、夜钓白鱼来。",
+      "author": "方岳",
+      "source": "《最高楼》",
       "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
     },
     {
-      "text": "劝君莫作独醒人，烂醉花间应有数。",
-      "author": "晏殊",
-      "source": "《木兰花・玉楼春》",
+      "text": "蜀道尚惊鼙鼓后，神州正在干戈里。",
+      "author": "吴潜",
+      "source": "《满江红》",
       "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
     },
     {
-      "text": "杏园风细，桃花浪暖，竞喜羽迁鳞化。",
-      "author": "柳永",
-      "source": "《柳初新》",
-      "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
-    },
-    {
-      "text": "望腊早花缘路见，隋岩寒水隔梦闻。",
-      "author": "赵嘏",
-      "source": "《陪卢侍御访庐山元处士》",
+      "text": "河汉非应到，汀洲忽在斯。",
+      "author": "张九龄",
+      "source": "《上阳水窗旬宴得移字韵》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "夜短更难留远梦，日高何计学行云。",
-      "author": "张先",
-      "source": "《浣溪沙》",
+      "text": "东篱下，阴晴不管，输与渊明。",
+      "author": "李曾伯",
+      "source": "《八声甘州》",
       "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
     },
     {
-      "text": "好待功成身退后，却抽身去卧烟萝。",
-      "author": "韩愈",
-      "source": "《别韩湘（附存）》",
+      "text": "道书编竹简，灵液灌梧桐。",
+      "author": "杨炯",
+      "source": "《和辅先入昊天观星瞻》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "区区黄祖雀鼠辈，乃以嬉笑生五兵。",
-      "author": "王炎",
-      "source": "《吊祢正平》",
+      "text": "渭滨初种谩千亩，陇上寄来惟一枝。",
+      "author": "曹组",
+      "source": "《竹间见梅》",
       "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
     },
     {
-      "text": "意行尘外襟怀爽，身坐梅边笑语香。",
-      "author": "王炎",
-      "source": "《游刘寺次林子长郎中韵》",
-      "dynasty": "宋",
-      "origin": "song/poet.song.160000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.160000.json"
-    },
-    {
-      "text": "午醉醒来，柳絮飞撩乱。",
-      "author": "晏殊",
-      "source": "《蝶恋花》",
-      "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
-    },
-    {
-      "text": "离人隔楚水，落叶满长安。",
-      "author": "贾岛",
-      "source": "《句 三》",
+      "text": "寓直恩徽重，乘秋藻翰扬。",
+      "author": "宋之问",
+      "source": "《和姚给事寓直之作》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "变韶景、都门十二，元宵三五，银蟾光满。",
-      "author": "柳永",
-      "source": "《倾杯乐》",
+      "text": "把酒问花，茧栗梢头，春今几何。",
+      "author": "方岳",
+      "source": "《沁园春》",
       "dynasty": "宋",
-      "origin": "ci/ci.song.0.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.0.json"
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
     },
     {
-      "text": "出俗无近语，尧舜禹武汤。",
-      "author": "杜牧",
-      "source": "《缺题 二》",
+      "text": "淡云笼影度，虚晕抱轮回。",
+      "author": "李峤",
+      "source": "《秋山望月酬李骑曹》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
     },
     {
-      "text": "一到东林寺，春深景致芳。",
-      "author": "张祜",
-      "source": "《春游东林寺》",
+      "text": "冠去神羊影，车迎瑞雉群。",
+      "author": "苏味道",
+      "source": "《使岭南闻崔马二御史并拜台郎》",
       "dynasty": "唐",
-      "origin": "tang/poet.tang.53000.json",
-      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.53000.json"
+      "origin": "tang/poet.tang.3000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.tang.3000.json"
+    },
+    {
+      "text": "彩球时向梭门过，绣毂遥随辇路行。",
+      "author": "曹组",
+      "source": "《寒食辇下》",
+      "dynasty": "宋",
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
+    },
+    {
+      "text": "世路相期如此水，万里安流。",
+      "author": "李曾伯",
+      "source": "《浪淘沙》",
+      "dynasty": "宋",
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
+    },
+    {
+      "text": "馨香饼饵，新鲜瓜果，乞巧千门万户。",
+      "author": "吴潜",
+      "source": "《鹊桥仙》",
+      "dynasty": "宋",
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
+    },
+    {
+      "text": "鸣鸠一声斑竹林，怀远感时惊寸心。",
+      "author": "曹组",
+      "source": "《闻鸠鸣有感》",
+      "dynasty": "宋",
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
+    },
+    {
+      "text": "空余眼外无穷景，助我凭栏到夕阳。",
+      "author": "曹组",
+      "source": "《赏心亭》",
+      "dynasty": "宋",
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
+    },
+    {
+      "text": "晓栏红翠净交阴，风触芳葩笑不任。",
+      "author": "曹组",
+      "source": "《夹竹桃花》",
+      "dynasty": "宋",
+      "origin": "song/poet.song.103000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry-zhCN/blob/master/poetry/poet.song.103000.json"
+    },
+    {
+      "text": "黄蜂频扑秋千索，有当时、纤手香凝。",
+      "author": "吴文英",
+      "source": "《风入松》",
+      "dynasty": "宋",
+      "origin": "ci/ci.song.15000.json",
+      "sourceUrl": "https://github.com/chinese-poetry/chinese-poetry/blob/master/%E5%AE%8B%E8%AF%8D/ci.song.15000.json"
     }
   ]
 }
